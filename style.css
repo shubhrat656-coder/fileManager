@@ -1,0 +1,373 @@
+/* Base Styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222222;
+  min-height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.plain-background {
+   background: linear-gradient(#ffffff, #000000)
+}
+
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Title */
+.glow-text {
+  text-align: center;
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #eae3e3;
+  text-shadow: 0 0 10px rgb(0, 0, 0), 
+               0 0 30px rgb(233, 152, 152);
+  margin-bottom: 32px;
+  margin-top: 80px;
+}
+
+/* Header with Logo */
+.header-with-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: flex-start;
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1000;
+}
+.logo-img {
+  background-color: rgb(255, 255, 255);
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Form */
+form {
+  background-color: rgba(255, 255, 255, 0.734);
+  padding: 16px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+form label {
+  display: block;
+  margin-bottom: 8px;
+  margin-right: 10px;
+  font-weight: 600;
+  color: #333;
+}
+form input[type="text"],
+form input[type="password"],
+form input[type="number"],
+form select,
+form input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+form input[type="number"]#requiredSignatures {
+  width: 60px;
+}
+#signatureOptions {
+  margin-top: 12px;
+}
+#adminCheckboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Buttons */
+button {
+  background-color: #007acc;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background-color: #005b99;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: visible;
+}
+th, td {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  color: #222;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.95);
+  vertical-align: top;
+}
+td {
+  overflow: visible;
+}
+.status-cell {
+  vertical-align: top;
+  padding-top: 10px;
+}
+
+/* Attachment Row */
+.att-row {
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 4px 8px;
+  border-radius: 6px;
+  position: relative;
+  transition: background 0.2s ease;
+  overflow: visible;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.att-row:hover {
+  background: #f1f1f1;
+}
+.att-row a {
+  color: #0057a3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+}
+.att-row a:hover {
+  text-decoration: underline;
+}
+
+/* Dots menu */
+.dots {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #555;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 6px;
+  border-radius: 4px;
+}
+.dots:hover {
+  background-color: #eee;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10005;
+  min-width: 180px;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dropdown div {
+  padding: 8px 12px;
+  color: #333;
+  cursor: pointer;
+  font-size: 13px;
+}
+.dropdown div:hover {
+  background-color: #f2f2f2;
+}
+.dropdown .del {
+  color: #d00;
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: #cc0000;
+  color: #fff;
+  margin-right: 6px;
+  font-weight: bold;
+}
+.delete-btn:hover {
+  background-color: #a00000;
+}
+
+/* Text Input in Table */
+td input[type="text"] {
+  background-color: transparent;
+  border: none;
+  color: #111;
+  padding: 6px 10px;
+  width: auto;
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+  font-family: inherit;
+  display: inline-block;
+  vertical-align: middle;
+}
+td input[type="text"]:focus {
+  border-color: #007acc;
+  background-color: #f0f8ff;
+}
+
+/* Preview Modal */
+#previewOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+}
+#previewClose {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 32px;
+  color: #222;
+  cursor: pointer;
+  z-index: 10000;
+  background: none;
+  border: none;
+  padding: 5px 10px;
+  transition: color 0.2s ease;
+}
+#previewClose:hover {
+  color: #d00;
+}
+#fullscreenBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  padding: 8px 14px;
+  font-size: 14px;
+  background: #007acc;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  z-index: 10000;
+}
+#fullscreenBtn:hover {
+  background: #005b99;
+}
+#previewContent {
+  background: #f4f4f4;
+  width: 90vw;
+  height: 85vh;
+  overflow: hidden;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Menu Bar */
+.menu-bar {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  z-index: 1000;
+}
+.menu-toggle {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu-options {
+  display: none;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.menu-options div {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.menu-options div:hover {
+  background-color: #f0f0f0;
+}
+.modal-form {
+  position: fixed; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%);
+  background: white; 
+  padding: 20px; 
+  border-radius: 8px; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 10006;
+  max-width: 400px; 
+  width: 90%;
+}
+.modal-form h3 { 
+  margin-top: 0; 
+}
+.modal-form label { 
+  margin-right: 10px; 
+}
+.modal-form input, 
+.modal-form button { 
+  margin: 5px 0; 
+  padding: 5px; 
+}
+.modal-form button { 
+  cursor: pointer; 
+}
+#setSignatureBtn {
+  background-color: rgb(5, 76, 5);
+  margin: 10px;
+}
+#homeView {
+  color: #666666;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  background: linear-gradient(90deg, #666666, #999999);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #820808;
+  text-shadow: 0 0 10px rgba(255, 212, 212, 0.8), 
+               0 0 20px rgba(63, 106, 144, 0.864), 
+               0 0 30px rgba(255, 255, 255, 0.534);
+}
